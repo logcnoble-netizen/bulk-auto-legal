@@ -38,25 +38,12 @@
       <p class="lead">BulkAuto is a Windows desktop app, not a website. You use it in its own window on your
         computer, and it connects to QuickBooks Online from there.</p>
 
-      <!-- Launch from QuickBooks (Intuit Single Sign-on): this page goes straight on to Intuit through the BulkAuto
-           sign-in service, which signs you in without asking again and then opens the app on the company you
-           launched it from. The button does the same if the page stays here. -->
       <div class="actions">
-        <a class="button" id="ssoLaunch" href="https://bulkauto-broker.timetool.workers.dev/v1/sso/launch?env=production">Open BulkAuto with QuickBooks</a>
+        <a class="button" href="../download/">Download BulkAuto</a>
+        <a class="button secondary" href="../quickbooks/">How BulkAuto works with QuickBooks</a>
       </div>
-      <p class="note">Signs you in with your Intuit account, then opens BulkAuto on that QuickBooks company.</p>
-      <script>
-        (function () {
-          // ?env=sandbox: the Development launch address, for sandbox (test) companies. Nothing else in the
-          // address is read.
-          var sandbox = new URLSearchParams(location.search).get('env') === 'sandbox';
-          var to = 'https://bulkauto-broker.timetool.workers.dev/v1/sso/launch?env=' + (sandbox ? 'sandbox' : 'production');
-          document.getElementById('ssoLaunch').href = to;
-          location.replace(to);
-        })();
-      </script>
 
-      <h2>Or open the app yourself</h2>
+      <h2>Open the app</h2>
       <ol class="steps">
         <li><b>Open the Start menu and choose BulkAuto.</b>
           <p>You can also double-click the BulkAuto shortcut on your desktop.</p></li>
@@ -64,11 +51,11 @@
           <p>The company menu at the top of the app shows the QuickBooks Online company you're working on. To use
             another one, choose <b>Connect another company</b> in that menu.</p></li>
         <li><b>Not connected yet?</b>
-          <p>Sign in with Intuit in the app, click <b>Connect to QuickBooks</b> and approve access on Intuit's sign-in page.</p></li>
+          <p>Click <b>Connect to QuickBooks</b> in the app, then sign in and approve access in the Intuit window.</p></li>
       </ol>
 
       <h2>Not installed?</h2>
-      <p>Download BulkAuto for Windows 10 or 11 and run the installer.</p>
+      <p>Download BulkAuto for Windows 10 or 11 (64-bit) and run the installer.</p>
       <div class="actions">
         <a class="button" href="../download/">Download BulkAuto</a>
         <a class="button secondary" href="../#getting-started">Getting started guide</a>

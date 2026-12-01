@@ -34,47 +34,34 @@
     <article class="doc" aria-labelledby="disc-title">
       <p class="status">Disconnected</p>
       <h1 id="disc-title">BulkAuto is disconnected from QuickBooks</h1>
-      <p class="lead">The connection between BulkAuto and your QuickBooks Online company has ended. BulkAuto can no
-        longer read or change that company's data until someone connects it again.</p>
-      <p>Backups and history on your computer are kept. Activity still lists the changes the app made, and they can be
-        undone after you reconnect.</p>
+      <p class="lead">The connection between BulkAuto and your QuickBooks Online company has ended.</p>
 
-      <h2>Reconnect</h2>
-      <!-- Intuit Single Sign-on: connects again through the BulkAuto sign-in service, then opens the app on the
-           company (the same way as Get integration now in the QuickBooks App Store). Intuit's Connect to QuickBooks
-           button image is used only inside the app (Intuit's 2026 review): here it's a plain link. -->
-      <div class="actions">
-        <a class="button" id="ssoConnect" href="https://bulkauto-broker.timetool.workers.dev/v1/sso/connect?env=production">Connect the company again</a>
-      </div>
-      <p class="note">Signs you in with your Intuit account, then opens BulkAuto on the company you choose.</p>
-      <!-- The Disconnect URL is OpenID-enabled (Intuit's App Store requirement): this page goes straight on to Intuit
-           Single Sign-on through the BulkAuto sign-in service, asking only who you are (no QuickBooks access, so the
-           company stays disconnected), and then opens BulkAuto, which shows the connection ended. The link below does
-           the same if the page stays here. -->
-      <p><a id="ssoDisconnected" href="https://bulkauto-broker.timetool.workers.dev/v1/sso/disconnected?env=production">Sign in with Intuit and open BulkAuto</a></p>
-      <script>
-        (function () {
-          // ?env=sandbox: the Development disconnect address, for sandbox (test) companies. Nothing else in the
-          // address is read (QuickBooks may add the company's ID; it isn't used or sent anywhere).
-          var env = new URLSearchParams(location.search).get('env') === 'sandbox' ? 'sandbox' : 'production';
-          var broker = 'https://bulkauto-broker.timetool.workers.dev';
-          document.getElementById('ssoConnect').href = broker + '/v1/sso/connect?env=' + env;
-          var to = broker + '/v1/sso/disconnected?env=' + env;
-          document.getElementById('ssoDisconnected').href = to;
-          location.replace(to);
-        })();
-      </script>
+      <h2>What this means</h2>
+      <ul>
+        <li>BulkAuto can no longer read or change that company's data in QuickBooks Online, until someone connects it
+          again.</li>
+        <li>Nothing in QuickBooks was changed by disconnecting: your company's data is exactly as it was.</li>
+        <li>Your other companies in BulkAuto, if any, stay connected.</li>
+        <li>The backups and history BulkAuto saved on your computer are kept. Activity still lists the changes the app
+          made, and they can be undone after you connect again.</li>
+        <li>Your BulkAuto subscription or free trial isn't affected.</li>
+      </ul>
 
-      <p>Or from the app:</p>
+      <h2>Connect again</h2>
       <ol class="steps">
-        <li><b>Open BulkAuto</b> from the Start menu or your desktop.</li>
-        <li><b>Sign in with Intuit if the app asks, then click Connect to QuickBooks.</b>
-          <p>Or, if the app is working on another company, open the company menu at the top and choose <b>Connect
-            another company</b>.</p></li>
-        <li><b>Approve access on Intuit's sign-in page.</b>
-          <p>Choose the company and approve. The app connects by itself. You need to be an admin of the company, or
-            allowed to connect apps to it.</p></li>
+        <li><b>Open BulkAuto</b> from the Start menu or your desktop.
+          <p>Not installed? <a href="../download/">Download BulkAuto for Windows</a> and install it.</p></li>
+        <li><b>Click Connect to QuickBooks.</b>
+          <p>If the app is working on another company, open the company menu at the top and choose <b>Connect another
+            company</b>.</p></li>
+        <li><b>Sign in and approve access in the Intuit window.</b>
+          <p>Choose the company and approve. The window closes and the app connects by itself. You need to be an admin
+            of the company, or allowed to connect apps to it.</p></li>
       </ol>
+      <div class="actions">
+        <a class="button" href="../download/">Download BulkAuto</a>
+        <a class="button secondary" href="../quickbooks/">How BulkAuto works with QuickBooks</a>
+      </div>
 
       <h2>Removing BulkAuto completely</h2>
       <p>To remove the app, uninstall it from Windows <b>Settings → Apps</b>. Uninstalling leaves the data folder, with
