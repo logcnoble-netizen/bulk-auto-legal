@@ -50,11 +50,16 @@
     <article class="doc" id="privacy" aria-labelledby="privacy-title">
       <p class="eyebrow">Legal</p>
       <h1 id="privacy-title">Privacy Policy</h1>
-      <p class="meta"><span><b>Effective:</b> November 1, 2026</span><span><b>Last updated:</b> December 1, 2026</span><span><b>Applies to:</b> BulkAuto for Windows and macOS</span></p>
+      <p class="meta"><span><b>Effective:</b> November 1, 2026</span><span><b>Last updated:</b> December 2, 2026</span><span><b>Applies to:</b> BulkAuto for Windows and macOS</span></p>
 
       <section class="summary" aria-label="What changed">
         <h2>What changed on November 4, 2026</h2>
         <ul>
+          <li>December 2, 2026: from version 1.45.0 the app encrypts what it keeps about your QuickBooks data on your
+            computer (backups and results of each run, which Undo and History use; the saved company copy; the last
+            Health scan; saved upload mappings; and the count of QuickBooks requests), and names files and its request
+            log with a code for each company instead of the QuickBooks company ID. Files from earlier versions are
+            encrypted the first time it runs. See <a href="#privacy-5">section 5</a> and <a href="#privacy-6">section 6</a>.</li>
           <li>December 1, 2026: from version 1.44.0 the app has no sign-in of its own (version 1.43.0's Sign in with
             Intuit is gone, and the app deletes who was signed in from your computer the first time it runs), and Intuit's
             sign-in for Connect to QuickBooks opens in a BulkAuto window instead of your web browser. See
@@ -133,7 +138,7 @@
             <tr><td>QuickBooks records</td><td>Time entries; invoices, bills, journal entries, expenses, purchase orders, estimates, deposits and payments; customers, vendors, employees, products and services, and accounts</td><td>Your QuickBooks company, when you load, scan, change or upload records</td></tr>
             <tr><td>Files you choose</td><td>Spreadsheets (CSV) or backup files you upload, and lists you paste in (for example, copied from Excel)</td><td>Your computer</td></tr>
             <tr><td>Files you attach</td><td>Receipts, signed estimates, PDFs and other files you attach to transactions</td><td>Your computer</td></tr>
-            <tr><td>Backups and logs</td><td>Copies of records before they are changed or deleted; results of each run, used for undo and the change log</td><td>Created by the app on your computer</td></tr>
+            <tr><td>Backups and logs</td><td>Copies of records before they are changed or deleted; results of each run, used for undo and the change log (encrypted from version 1.45.0); a log of each request to QuickBooks (its type, result and Intuit's reference, with a code for the company instead of its QuickBooks company ID, and never record contents or tokens)</td><td>Created by the app on your computer</td></tr>
             <tr><td>Saved work</td><td>Upload column mappings and names you matched by hand; the last health scan; change logs you export</td><td>Created by the app on your computer</td></tr>
             <tr><td>Subscription records</td><td>Kept by our sign-in service: a random ID for your copy of the app, your license (plan, seats, paid-until date; the license key only as a one-way fingerprint), a one-way fingerprint of each QuickBooks company ID connected (not the ID itself, and no names) and when each was last used, to count trials, seats and companies; and, from version 1.35.0, how many times each computer read QuickBooks this month (production and sandbox, as two numbers)</td><td>Sent by the app with each sign-in and renewal (from version 1.33.0)</td></tr>
             <tr><td>Billing details</td><td>Kept by Stripe: your name, email, billing address and payment method. We receive only your email, Stripe's customer and subscription ID numbers, the plan, number of seats, status and paid-until date</td><td>Stripe, when you subscribe or change or cancel a subscription (from version 1.34.0)</td></tr>
@@ -230,8 +235,14 @@
         secret store, and your computer never receives it. The sign-in link carries only a one-way
         fingerprint of a secret the app keeps, so no one else can collect your sign-in. The saved QuickBooks connection, including the QuickBooks company ID, is encrypted using your operating system's protection (Windows' data
         protection, or the Keychain on a Mac), so only your user account on that computer can read it, and access tokens
-        are kept in memory only, never written to disk. Backups and logs are protected by your user account's file
-        permissions. Protect them by using an account password, keeping your computer updated and using full-disk
+        are kept in memory only, never written to disk. From version 1.45.0 the app also encrypts what it keeps about your
+        QuickBooks data (backups and the results of each run, the saved company copy, the last Health scan, saved upload
+        mappings and request counts) with AES-256, using a key that is itself protected by your operating system the same
+        way, so those files can be read only by the app under your user account on that computer; copied elsewhere, they
+        can't be read. Where it names a file or a line of its request log after a company, it uses a code that can't be
+        turned back into the QuickBooks company ID. The request log itself is plain text and holds no company IDs, tokens
+        or record contents. Change logs and reports you export are saved where you choose, unencrypted, so you can open
+        them. All of these files are also protected by your user account's file permissions. Protect them by using an account password, keeping your computer updated and using full-disk
         encryption (such as BitLocker on Windows or FileVault on a Mac). Only install the app on computers you trust. No method
         of storage or transmission is completely secure, and we cannot guarantee absolute security.</p>
 
